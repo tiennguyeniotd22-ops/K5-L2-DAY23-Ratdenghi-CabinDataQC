@@ -1,8 +1,8 @@
 # Báo cáo cá nhân · Day 23
 
-- MSSV: ……
-- Họ và tên: …… Trinh
-- Tên nhóm: ……
+- MSSV: 2A202603164
+- Họ và tên: Vũ Tuyết Trinh
+- Tên nhóm: Ratdenghi
 
 ## Phần việc và bằng chứng
 

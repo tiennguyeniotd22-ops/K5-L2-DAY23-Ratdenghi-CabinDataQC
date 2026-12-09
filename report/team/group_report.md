@@ -1,6 +1,6 @@
 # Hồ sơ gói dữ liệu cabin GĐ2 — Ô 4: QC tự động (lô CAB-B01)
 
-Người lập: Trinh (tổng hợp), cả nhóm   Ngày: 09/12/2026   Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
+Người lập: Vũ Tuyết Trinh (tổng hợp), cả nhóm   Ngày: 09/12/2026   Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
 
 > **BẢN NHÁP.** Số liệu dưới đây lấy từ `ket-qua/report_CAB-B01.csv` khi fork mới có TODO-4, 5, 7
 > (TODO-1, 2, 3, 6 chưa ghép; hồ sơ vẫn dùng checker thiếu phiếu cơ bản). Chạy lại script sau khi ghép đủ
