@@ -1,0 +1,97 @@
+phan,doi_tuong,vi_tri,quy_tac,muc,bai,chi_tiet
+hoso,cab_2006.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
+hoso,cab_2019.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
+hoso,Le_Thi_Hoa_dms02.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
+hoso,cab_2071.mp4,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0001.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0002.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0003.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0004.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0005.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0006.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0007.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0008.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0009.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0010.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0011.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0012.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0013.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0014.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0015.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0016.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0017.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0018.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0019.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0020.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0021.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+dms,cab_9003,100-239,end_nho_hon_start,cao,DMS,dòng 5: end < start
+dms,cab_9004,48-53,su_kien_qua_ngan,cao,DMS,dòng 6: eyes_closed 6 frame
+oms,2,ann=10;13,trung_ghe,cao,Bài 1,"ghế S3: ['adult', 'adult']"
+oms,5,ann=29,tre_ghe_lai,cao,Bài 1,TRE O GHE LAI
+oms,6,ann=32,thieu_thuoc_tinh,cao,Bài 1,THIEU belt
+dms,cab_9004,142-159,ear_vs_nhan,tb,DMS,mattrai: eye=open nhung EAR=0.135 nguong (45% median open=0.300)
+dms,cab_9004,142-159,ear_vs_nhan,tb,DMS,matphai: eye=open nhung EAR=0.137 nguong (45% median open=0.306)
+dms,cab_9002,160,dao_trai_phai,cao,Bai 3,mattrai_x=694.0 >= matphai_x=580.3
+dms,cab_9002,160,dao_trai_phai,cao,Bai 3,longmaytrai_x=704.1 >= longmayphai_x=570.9
+dms,cab_9002,161,dao_trai_phai,cao,Bai 3,mattrai_x=694.6 >= matphai_x=580.1
+dms,cab_9002,161,dao_trai_phai,cao,Bai 3,longmaytrai_x=703.7 >= longmayphai_x=570.7
+dms,cab_9002,162,dao_trai_phai,cao,Bai 3,mattrai_x=693.6 >= matphai_x=581.0
+dms,cab_9002,162,dao_trai_phai,cao,Bai 3,longmaytrai_x=703.6 >= longmayphai_x=571.6
+dms,cab_9002,163,dao_trai_phai,cao,Bai 3,mattrai_x=692.7 >= matphai_x=579.9
+dms,cab_9002,163,dao_trai_phai,cao,Bai 3,longmaytrai_x=702.8 >= longmayphai_x=570.5
+dms,cab_9002,164,dao_trai_phai,cao,Bai 3,mattrai_x=693.8 >= matphai_x=580.0
+dms,cab_9002,164,dao_trai_phai,cao,Bai 3,longmaytrai_x=702.7 >= longmayphai_x=570.2
+dms,cab_9002,165,dao_trai_phai,cao,Bai 3,mattrai_x=693.8 >= matphai_x=579.1
+dms,cab_9002,165,dao_trai_phai,cao,Bai 3,longmaytrai_x=703.0 >= longmayphai_x=570.5
+dms,cab_9002,166,dao_trai_phai,cao,Bai 3,mattrai_x=693.0 >= matphai_x=579.7
+dms,cab_9002,166,dao_trai_phai,cao,Bai 3,longmaytrai_x=703.8 >= longmayphai_x=571.2
+dms,cab_9002,167,dao_trai_phai,cao,Bai 3,mattrai_x=691.9 >= matphai_x=578.8
+dms,cab_9002,167,dao_trai_phai,cao,Bai 3,longmaytrai_x=702.7 >= longmayphai_x=570.1
+dms,cab_9002,168,dao_trai_phai,cao,Bai 3,mattrai_x=692.4 >= matphai_x=579.1
+dms,cab_9002,168,dao_trai_phai,cao,Bai 3,longmaytrai_x=701.3 >= longmayphai_x=569.4
+dms,cab_9002,169,dao_trai_phai,cao,Bai 3,mattrai_x=692.0 >= matphai_x=578.8
+dms,cab_9002,169,dao_trai_phai,cao,Bai 3,longmaytrai_x=702.4 >= longmayphai_x=568.9
+dms,cab_9002,170,dao_trai_phai,cao,Bai 3,mattrai_x=692.5 >= matphai_x=578.6
+dms,cab_9002,170,dao_trai_phai,cao,Bai 3,longmaytrai_x=702.6 >= longmayphai_x=569.4
+dms,cab_9002,171,dao_trai_phai,cao,Bai 3,mattrai_x=692.4 >= matphai_x=579.3
+dms,cab_9002,171,dao_trai_phai,cao,Bai 3,longmaytrai_x=700.4 >= longmayphai_x=568.2
+dms,cab_9002,172,dao_trai_phai,cao,Bai 3,mattrai_x=692.0 >= matphai_x=577.7
+dms,cab_9002,172,dao_trai_phai,cao,Bai 3,longmaytrai_x=700.9 >= longmayphai_x=568.9
+dms,cab_9002,173,dao_trai_phai,cao,Bai 3,mattrai_x=691.3 >= matphai_x=578.8
+dms,cab_9002,173,dao_trai_phai,cao,Bai 3,longmaytrai_x=700.8 >= longmayphai_x=568.0
+dms,cab_9002,174,dao_trai_phai,cao,Bai 3,mattrai_x=691.2 >= matphai_x=577.2
+dms,cab_9002,174,dao_trai_phai,cao,Bai 3,longmaytrai_x=701.1 >= longmayphai_x=568.0
+dms,cab_9002,175,dao_trai_phai,cao,Bai 3,mattrai_x=691.2 >= matphai_x=577.5
+dms,cab_9002,175,dao_trai_phai,cao,Bai 3,longmaytrai_x=700.8 >= longmayphai_x=567.8
+dms,cab_9002,176,dao_trai_phai,cao,Bai 3,mattrai_x=691.0 >= matphai_x=577.8
+dms,cab_9002,176,dao_trai_phai,cao,Bai 3,longmaytrai_x=699.9 >= longmayphai_x=568.7
+dms,cab_9002,177,dao_trai_phai,cao,Bai 3,mattrai_x=691.2 >= matphai_x=576.8
+dms,cab_9002,177,dao_trai_phai,cao,Bai 3,longmaytrai_x=700.8 >= longmayphai_x=568.1
+dms,cab_9002,178,dao_trai_phai,cao,Bai 3,mattrai_x=690.6 >= matphai_x=576.7
+dms,cab_9002,178,dao_trai_phai,cao,Bai 3,longmaytrai_x=699.9 >= longmayphai_x=567.0
+dms,cab_9002,179,dao_trai_phai,cao,Bai 3,mattrai_x=690.4 >= matphai_x=577.2
+dms,cab_9002,179,dao_trai_phai,cao,Bai 3,longmaytrai_x=699.9 >= longmayphai_x=567.2
+dms,cab_9002,180,dao_trai_phai,cao,Bai 3,mattrai_x=689.9 >= matphai_x=576.8
+dms,cab_9002,180,dao_trai_phai,cao,Bai 3,longmaytrai_x=700.2 >= longmayphai_x=568.5
+dms,cab_9002,181,dao_trai_phai,cao,Bai 3,mattrai_x=690.2 >= matphai_x=576.3
+dms,cab_9002,181,dao_trai_phai,cao,Bai 3,longmaytrai_x=699.2 >= longmayphai_x=567.4
+dms,cab_9002,182,dao_trai_phai,cao,Bai 3,mattrai_x=689.7 >= matphai_x=577.1
+dms,cab_9002,182,dao_trai_phai,cao,Bai 3,longmaytrai_x=699.8 >= longmayphai_x=567.5
+dms,cab_9002,183,dao_trai_phai,cao,Bai 3,mattrai_x=690.0 >= matphai_x=576.5
+dms,cab_9002,183,dao_trai_phai,cao,Bai 3,longmaytrai_x=699.7 >= longmayphai_x=566.9
+dms,cab_9002,184,dao_trai_phai,cao,Bai 3,mattrai_x=689.1 >= matphai_x=576.5
+dms,cab_9002,184,dao_trai_phai,cao,Bai 3,longmaytrai_x=698.3 >= longmayphai_x=565.3
+dms,cab_9002,185,dao_trai_phai,cao,Bai 3,mattrai_x=690.2 >= matphai_x=576.2
+dms,cab_9002,185,dao_trai_phai,cao,Bai 3,longmaytrai_x=698.9 >= longmayphai_x=566.2
+dms,cab_9002,186,dao_trai_phai,cao,Bai 3,mattrai_x=688.6 >= matphai_x=576.2
+dms,cab_9002,186,dao_trai_phai,cao,Bai 3,longmaytrai_x=699.4 >= longmayphai_x=566.8
+dms,cab_9002,187,dao_trai_phai,cao,Bai 3,mattrai_x=689.6 >= matphai_x=576.8
+dms,cab_9002,187,dao_trai_phai,cao,Bai 3,longmaytrai_x=699.0 >= longmayphai_x=567.4
+dms,cab_9002,188,dao_trai_phai,cao,Bai 3,mattrai_x=689.5 >= matphai_x=575.7
+dms,cab_9002,188,dao_trai_phai,cao,Bai 3,longmaytrai_x=698.3 >= longmayphai_x=566.6
+dms,cab_9002,189,dao_trai_phai,cao,Bai 3,mattrai_x=688.4 >= matphai_x=574.9
+dms,cab_9002,189,dao_trai_phai,cao,Bai 3,longmaytrai_x=699.0 >= longmayphai_x=565.9
+dms,cab_9002,190,dao_trai_phai,cao,Bai 3,mattrai_x=689.2 >= matphai_x=576.0
+dms,cab_9002,190,dao_trai_phai,cao,Bai 3,longmaytrai_x=697.5 >= longmayphai_x=566.7
+dms,cab_9003,40-49,trung_point_id,cao,Bai 3,point_id lap: 20
+dms,cab_9003,300-310,occ_va_out,cao,Bai 3,occluded+outside: 33

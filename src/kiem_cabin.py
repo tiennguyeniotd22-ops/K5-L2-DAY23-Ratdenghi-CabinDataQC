@@ -171,7 +171,32 @@ def todo4_dms_ear(L):
     Đừng dùng một ngưỡng chung 0,2 cho mọi người: thử rồi xem clip đeo kính trong lô luyện.
     Mỗi cờ là câu hỏi: nhãn sai (mắt nhắm thật) hay điểm Bài 3 sai (lóa kính)? -> mở video.
     """
-    pass
+    for clip, rows in L["frames"].items():
+        ear_series = {"mattrai": [], "matphai": []}
+        open_vals = {"mattrai": [], "matphai": []}
+        for r in rows:
+            d = diem_dung_duoc(L, clip, int(r["frame"]))
+            for mat in ("mattrai", "matphai"):
+                v = ear_mat(d, mat)
+                ear_series[mat].append(v)
+                if r["eye"] == "open" and v is not None:
+                    open_vals[mat].append(v)
+        for mat in ("mattrai", "matphai"):
+            vals = open_vals[mat]
+            if not vals:
+                continue
+            base = statistics.median(vals)
+            if base <= 0:
+                continue
+            thr = 0.45 * base
+            bad = []
+            for r, v in zip(rows, ear_series[mat]):
+                bad.append(r["eye"] == "open" and v is not None and v < thr)
+            for s, e in runs(bad):
+                if e - s + 1 >= 5:
+                    fs, fe = rows[s]["frame"], rows[e]["frame"]
+                    flag("dms", clip, f"{fs}-{fe}", "ear_vs_nhan", "tb", "DMS",
+                         f"{mat}: eye=open nhung EAR={thr:.3f} nguong (45% median open={base:.3f})")
 
 def todo5_bai3_cau_truc(L):
     """TODO-5 (Bài 3, Facial Landmark 50). Với mỗi (clip, frame):
@@ -181,7 +206,50 @@ def todo5_bai3_cau_truc(L):
       longmaytrai (0–4) nhỏ hơn longmayphai (5–9).
     Gộp các frame liền nhau bằng gop_frame() để báo theo đoạn.
     """
-    pass
+    issues = defaultdict(list)  # (clip, quy_tac, chi_tiet) -> [frame]
+    for (clip, frame), pts in L["diem"].items():
+        ids = [p["point_id"] for p in pts]
+        dup = sorted({i for i in ids if ids.count(i) > 1}, key=lambda x: int(x))
+        if dup:
+            issues[(clip, "trung_point_id", "point_id lap: " + ",".join(dup))].append(frame)
+
+        present = set()
+        for p in pts:
+            try:
+                present.add(int(p["point_id"]))
+            except Exception:
+                pass
+        for sk, ps in SKELETON.items():
+            if all(pid not in present for pid in ps):
+                issues[(clip, "thieu_skeleton", f"thieu skeleton {sk}")].append(frame)
+
+        bad_occ = [p["point_id"] for p in pts if p.get("occluded") == "1" and p.get("outside") == "1"]
+        if bad_occ:
+            issues[(clip, "occ_va_out", "occluded+outside: " + ",".join(bad_occ))].append(frame)
+
+        def avg_x(point_ids):
+            xs = []
+            pset = set(point_ids)
+            for p in pts:
+                try:
+                    pid = int(p["point_id"])
+                except Exception:
+                    continue
+                if pid in pset and p.get("x") not in ("", None) and p.get("outside") != "1":
+                    xs.append(float(p["x"]))
+            return sum(xs) / len(xs) if xs else None
+
+        mt, mp = avg_x(SKELETON["mattrai"]), avg_x(SKELETON["matphai"])
+        if mt is not None and mp is not None and not (mt < mp):
+            issues[(clip, "dao_trai_phai", f"mattrai_x={mt:.1f} >= matphai_x={mp:.1f}")].append(frame)
+        lt, lp = avg_x(SKELETON["longmaytrai"]), avg_x(SKELETON["longmayphai"])
+        if lt is not None and lp is not None and not (lt < lp):
+            issues[(clip, "dao_trai_phai", f"longmaytrai_x={lt:.1f} >= longmayphai_x={lp:.1f}")].append(frame)
+
+    for (clip, quy_tac, chi_tiet), frames in issues.items():
+        for s, e in gop_frame(frames):
+            vi_tri = str(s) if s == e else f"{s}-{e}"
+            flag("dms", clip, vi_tri, quy_tac, "cao", "Bai 3", chi_tiet)
 
 def todo6_bai2_mat_na(L):
     """TODO-6 (Bài 2, mặt nạ dây an toàn; category 'seatbelt', attributes part/seat).
