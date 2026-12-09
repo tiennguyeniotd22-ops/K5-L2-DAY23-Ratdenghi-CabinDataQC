@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,"Hoàn thành lab Day 16: lập kế hoạch thu thập theo yêu cầu và theo lỗi model, so sánh với dataset công khai",Ôn lại cách xác định ô dữ liệu thiếu để áp dụng cho ma trận phủ cabin
+Synthetic & domain gap,Day 17–18,2,Hoàn thành lab Day 17–18: sinh dữ liệu synthetic và đánh giá domain gap so với dữ liệu thật,Kiểm lại quy tắc synthetic không nằm ở tập test trên chia_tap.csv CAB-B01
+Pipeline & active learning,Day 19,2,Hoàn thành lab Day 19: dựng pipeline và vòng active learning chọn mẫu cần gán,Xem lại cách chọn mẫu ưu tiên để áp dụng cho việc chọn cờ cần mở tay
+Road elements & SVM,Day 20,2,Hoàn thành lab Day 20: gán nhãn road elements và huấn luyện SVM,Ôn lại cách đọc precision/recall để đánh giá script QC
+Gán nhãn DMS & OMS,Day 21–22,2,"Áp dụng quy ước Bài 4 (L = trái ảnh = số lẻ, vai/hông theo vị trí ảnh, khoanh tay hợp lệ) để viết và kiểm TODO-7",Tự vẽ lại pose 17 điểm cho ann=206 ảnh 31 CAB-B01 trên CVAT và đối chiếu L/R
+"Cabin: thu, đồng ý, script QC",Day 23,2,"Viết TODO-7 (4 mã pose), thử 10 ca sai/đúng, mở ảnh xác nhận 4 cờ pose CAB-B01 (I-P01–I-P04), tổng hợp Ô 4",Thêm quy tắc seat_theo_hong (trung điểm hông 12–13 trong vùng ghế so_do_ghe.json) và thử trên lô luyện
