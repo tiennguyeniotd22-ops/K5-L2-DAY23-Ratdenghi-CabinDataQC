@@ -1,8 +1,7 @@
-<!-- Ghi chú trước khi nộp: điền MSSV + Họ tên đầy đủ và đổi tên tệp này thành `<MSSV>_<HoTen>.md`. -->
 # Báo cáo cá nhân · Day 23
 
-- MSSV: `[Điền MSSV]`
-- Họ và tên: `Tiến` (điền họ tên đầy đủ)
+- MSSV: `2A202603120`
+- Họ và tên: `Nguyễn Anh Tiến`
 - Tên nhóm: `Ratdenghi` (`K5 - L3`)
 
 ## Phần việc và bằng chứng

@@ -6,7 +6,7 @@
 
 | MSSV | Họ và tên | Phần việc | Người kiểm chéo |
 | --- | --- | --- | --- |
-| | Tiến | TODO-1, TODO-2 (hồ sơ, chia tập, ma trận phủ), danh tính nâng cao, điều phối, tích hợp code | Tự kiểm: 12/12 unit test (`HosoRulesTest`) + lô luyện 11/11 lỗi `hoso`, 0 cờ nhầm |
+| 2A202603120 | Nguyễn Anh Tiến | TODO-1, TODO-2 (hồ sơ, chia tập, ma trận phủ), danh tính nâng cao, điều phối, tích hợp code | Tự kiểm: 12/12 unit test (`HosoRulesTest`) + lô luyện 11/11 lỗi `hoso`, 0 cờ nhầm |
 | | Mai | TODO-3 (DMS sự kiện ↔ nhãn frame) | Tự kiểm |
 | | Sang | TODO-4, TODO-5 (EAR, landmark mặt), `prompt_ai.md` | Tự kiểm |
 | | Trân | TODO-6 (mặt nạ dây), xác nhận cờ OMS mức cao, `issue_list.csv` | Tự kiểm |
@@ -14,7 +14,7 @@
 
 | Việc | Người phụ trách | Bằng chứng |
 | --- | --- | --- |
-| Setup và tích hợp script | Tiến | `src/kiem_cabin.py`, `tests/test_qc.py`, `TEAM.md`, `report/team/MSSV_Tien.md` |
-| Đối chiếu cờ DMS, OMS và hồ sơ | Trân (điều phối) & cả nhóm | `ket-qua/issue_list.csv`, `ket-qua/issue_pose_trinh.csv`, bảng xác nhận `hoso` trong `report/team/MSSV_Tien.md` |
+| Setup và tích hợp script | Tiến | `src/kiem_cabin.py`, `tests/test_qc.py`, `TEAM.md`, `report/team/2A202603120_NguyenAnhTien.md` |
+| Đối chiếu cờ DMS, OMS và hồ sơ | Trân (điều phối) & cả nhóm | `ket-qua/issue_list.csv`, `ket-qua/issue_pose_trinh.csv`, bảng xác nhận `hoso` trong `report/team/2A202603120_NguyenAnhTien.md` |
 | Tổng hợp Ô 4 và quyết định lô | Trinh | `report/team/group_report.md`, `ket-qua/issue_pose_trinh.csv` |
 | Soát fork và hồ sơ nộp | Tiến & cả nhóm | Fork public, `ket-qua/report_CAB-B01.csv`, `report/team/<MSSV>_<HoTen>.md`, Ô 5 nộp riêng LMS |
