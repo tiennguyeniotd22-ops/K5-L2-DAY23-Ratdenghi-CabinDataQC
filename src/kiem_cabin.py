@@ -152,15 +152,222 @@ def todo2_hoso_chia_tap_ma_tran(L):
     pass
 
 def todo3_dms_su_kien_vs_frame(L):
-    """TODO-3 (DMS). Đối chiếu hai chiều giữa events.csv và nhãn từng frame:
-    a) trong một sự kiện eyes_closed không được có frame eye=open; sự kiện yawn/phone phải có
-       ít nhất một nửa số frame mouth=yawn / gaze=phone;
-    b) đoạn eye=closed liên tục >= 16 frame, mouth=yawn >= 30, gaze=phone >= 30 mà không có
-       sự kiện cùng loại phủ ít nhất một nửa -> thiếu sự kiện.
-    Hàm runs() trong cabin_chuan trả về các đoạn liên tiếp.
-    Sau giờ thực hành, bổ sung nhãn frame ngoài GIA_TRI và hai sự kiện cùng loại chồng nhau.
-    Dùng các mã quy tắc trong bảng mã QC để report được chấm đúng loại lỗi.
-    """
+    """TODO-3: Kiem tra tinh nhat quan DMS hai chieu."""
+    from collections import defaultdict
+    from cabin_chuan import GIA_TRI, SO_FRAME_TOI_THIEU
+
+    event_labels = {
+        "eyes_closed": ("eye", "closed"),
+        "yawn": ("mouth", "yawn"),
+        "phone": ("gaze", "phone"),
+    }
+
+    # Chuan hoa danh sach frame theo clip.
+    frames_by_clip = {
+        str(clip): sorted(rows, key=lambda r: int(r["frame"]))
+        for clip, rows in L["frames"].items()
+    }
+
+    # Chuan hoa events, ho tro ca list va dict theo clip.
+    raw_events = L["events"]
+
+    if isinstance(raw_events, dict):
+        raw_events = [
+            row
+            for rows in raw_events.values()
+            for row in rows
+        ]
+
+    events_by_clip = defaultdict(list)
+
+    for e in raw_events:
+        clip = str(e["clip"])
+        event = e["event"]
+        start = int(e["start"])
+        end = int(e["end"])
+
+        # Khoang dao da duoc checker co ban xu ly.
+        if end < start:
+            continue
+
+        if event not in event_labels:
+            continue
+
+        events_by_clip[clip].append({
+            "event": event,
+            "start": start,
+            "end": end,
+        })
+
+    # A. Kiem tra event co khop nhan frame khong.
+    for clip, events in events_by_clip.items():
+        rows = frames_by_clip.get(clip, [])
+
+        for e in events:
+            event = e["event"]
+            start = e["start"]
+            end = e["end"]
+
+            segment = [
+                r for r in rows
+                if start <= int(r["frame"]) <= end
+            ]
+
+            if not segment:
+                continue
+
+            field, expected = event_labels[event]
+
+            if event == "eyes_closed":
+                bad_frames = [
+                    int(r["frame"])
+                    for r in segment
+                    if r["eye"] == "open"
+                ]
+
+                if bad_frames:
+                    flag(
+                        "dms",
+                        clip,
+                        f"{start}-{end}",
+                        "su_kien_vs_frame",
+                        "cao",
+                        "DMS",
+                        f"Event eyes_closed co "
+                        f"{len(bad_frames)} frame eye=open"
+                    )
+
+            else:
+                matched = sum(
+                    r[field] == expected
+                    for r in segment
+                )
+
+                ratio = matched / len(segment)
+
+                if ratio < 0.5:
+                    flag(
+                        "dms",
+                        clip,
+                        f"{start}-{end}",
+                        "su_kien_vs_frame",
+                        "cao",
+                        "DMS",
+                        f"Event {event}: chi "
+                        f"{matched}/{len(segment)} frame "
+                        f"co {field}={expected} "
+                        f"({ratio:.1%})"
+                    )
+
+    # B. Kiem tra chuoi frame du dai nhung thieu event.
+    for clip, rows in frames_by_clip.items():
+        events = events_by_clip.get(clip, [])
+
+        for event, (field, expected) in event_labels.items():
+            min_frames = SO_FRAME_TOI_THIEU[event]
+
+            matched_frames = [
+                int(r["frame"])
+                for r in rows
+                if r[field] == expected
+            ]
+
+            for start, end in gop_frame(matched_frames):
+                length = end - start + 1
+
+                if length < min_frames:
+                    continue
+
+                # Tim event cung loai phu it nhat 50%
+                # do dai chuoi frame.
+                covered = False
+
+                for e in events:
+                    if e["event"] != event:
+                        continue
+
+                    overlap = max(
+                        0,
+                        min(end, e["end"])
+                        - max(start, e["start"])
+                        + 1
+                    )
+
+                    if overlap / length >= 0.5:
+                        covered = True
+                        break
+
+                if not covered:
+                    flag(
+                        "dms",
+                        clip,
+                        f"{start}-{end}",
+                        "frame_thieu_su_kien",
+                        "cao",
+                        "DMS",
+                        f"{field}={expected} lien tuc "
+                        f"{length} frame nhung khong co "
+                        f"event {event} phu it nhat 50%"
+                    )
+
+    # C. Kiem tra gia tri nhan khong hop le.
+    for clip, rows in frames_by_clip.items():
+        invalid = defaultdict(list)
+
+        for r in rows:
+            frame = int(r["frame"])
+
+            for field, allowed in GIA_TRI.items():
+                value = r.get(field, "")
+
+                if value not in allowed:
+                    invalid[(field, value)].append(frame)
+
+        for (field, value), bad_frames in invalid.items():
+            for start, end in gop_frame(bad_frames):
+                flag(
+                    "dms",
+                    clip,
+                    f"{start}-{end}",
+                    "gia_tri_khong_hop_le",
+                    "cao",
+                    "DMS",
+                    f"{field}={value!r} nam ngoai "
+                    f"tap gia tri {GIA_TRI[field]}"
+                )
+
+    # D. Kiem tra event cung loai chong lan.
+    for clip, events in events_by_clip.items():
+        by_type = defaultdict(list)
+
+        for e in events:
+            by_type[e["event"]].append(e)
+
+        for event, group in by_type.items():
+            group.sort(key=lambda e: (e["start"], e["end"]))
+
+            for i, a in enumerate(group):
+                for b in group[i + 1:]:
+                    if b["start"] > a["end"]:
+                        break
+
+                    start = max(a["start"], b["start"])
+                    end = min(a["end"], b["end"])
+
+                    if start <= end:
+                        flag(
+                            "dms",
+                            clip,
+                            f"{start}-{end}",
+                            "chong_lan",
+                            "cao",
+                            "DMS",
+                            f"Hai event {event} "
+                            f"({a['start']}-{a['end']}) va "
+                            f"({b['start']}-{b['end']}) "
+                            f"chong lan {end-start+1} frame"
+                        )
+
     pass
 
 def todo4_dms_ear(L):
