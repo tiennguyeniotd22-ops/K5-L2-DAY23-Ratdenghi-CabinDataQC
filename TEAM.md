@@ -7,9 +7,9 @@
 | MSSV | Họ và tên | Phần việc | Người kiểm chéo |
 | --- | --- | --- | --- |
 | 2A202603120 | Nguyễn Anh Tiến | TODO-1, TODO-2 (hồ sơ, chia tập, ma trận phủ), danh tính nâng cao, điều phối, tích hợp code | Tự kiểm: 12/12 unit test (`HosoRulesTest`) + lô luyện 11/11 lỗi `hoso`, 0 cờ nhầm |
-| 2A202603188 | Nguyễn Thị Ngọc Mai | TODO-3 (DMS sự kiện ↔ nhãn frame) | Tự kiểm |
-| | Sang | TODO-4, TODO-5 (EAR, landmark mặt), `prompt_ai.md` | Tự kiểm: 10/10 ca thử PASS, lô luyện phát hiện thêm 3 lỗi riêng biệt, 9/9 issue khớp report CAB-B01 sau tích hợp |
-| | Trân | TODO-6 (mặt nạ dây), xác nhận cờ OMS mức cao, `issue_list.csv` | Tự kiểm |
+| 2A202603188 | Nguyễn Thị Ngọc Mai | TODO-3 (DMS sự kiện ↔ nhãn frame) | Tự kiểm: 10/10 ca thử PASS, lô luyện phát hiện thêm 3 lỗi riêng biệt, 9/9 issue khớp report CAB-B01 sau tích hợp |
+| | Sang | TODO-4, TODO-5 (EAR, landmark mặt), `prompt_ai.md` | Tự kiểm |
+| 2A202603077 | Lương Hoàng Bảo Trân | TODO-6 (mặt nạ dây), xác nhận cờ OMS mức cao, `issue_list.csv` | Tự kiểm: 2/2 unit test (`OmsTodo6Test`) + lô luyện 2/2 lỗi mặt nạ dây + mở ảnh xác nhận 11/11 cờ OMS mức cao trên CAB-B01 |
 | 2A202603164 | Vũ Tuyết Trinh | TODO-7 (pose 17 điểm), Ô 4 `group_report.md`, lý do quyết định lô | Tự kiểm: 10 ca pose (5 sai, 5 đúng) + lô luyện 2/2 lỗi pose, 0 cờ nhầm |
 
 | Việc | Người phụ trách | Bằng chứng |

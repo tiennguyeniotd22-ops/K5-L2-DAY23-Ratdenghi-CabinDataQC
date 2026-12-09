@@ -107,6 +107,11 @@ dms,cab_1002,60,dao_trai_phai,cao,Bai 3,longmaytrai_x=716.1 >= longmayphai_x=585
 dms,cab_1005,200-209,trung_point_id,cao,Bai 3,point_id lap: 20
 dms,cab_1006,20-80,thieu_skeleton,cao,Bai 3,thieu skeleton longmayphai
 dms,cab_1006,220-230,occ_va_out,cao,Bai 3,occluded+outside: 27
+oms,17,ann=117,thieu_mat_na,cao,Bài 2,S2: belt=fastened nhưng thiếu mặt nạ diagonal
+oms,19,ann=131;132,mat_na_trung,cao,Bài 2,2 mặt nạ trùng 92% diện tích mặt nạ nhỏ hơn
+oms,21,ann=146;145,mat_na_phu_tay,cao,Bài 2,mặt nạ #146 phủ cổ tay điểm 10 của #145
+oms,33,ann=219,thieu_mat_na,cao,Bài 2,S5: belt=fastened nhưng thiếu mặt nạ diagonal
+oms,38,ann=246,thieu_mat_na,cao,Bài 2,S4: belt=fastened nhưng thiếu mặt nạ diagonal
 oms,23,ann=160,pose_dao_lr,cao,Bài 4,S2: L/R đảo theo ảnh — x(7)=391 >= x(6)=219; x(13)=360 >= x(12)=248
 oms,26,ann=180,pose_occ_out,cao,Bài 4,S3: điểm [14] vừa occluded=1 vừa outside=1
 oms,28,ann=194,pose_thieu_scope,tb,Bài 4,S4: chỉ 5/17 điểm Visible mà không ghi UNCERTAIN_SCOPE

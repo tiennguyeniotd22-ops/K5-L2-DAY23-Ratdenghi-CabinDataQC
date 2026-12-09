@@ -198,5 +198,72 @@ class HosoRulesTest(unittest.TestCase):
             })
 
 
+class OmsTodo6Test(unittest.TestCase):
+    def _base_L(self, annotations, pose=None):
+        return {
+            "ten_lop": {1: "person", 4: "seatbelt"},
+            "coco": {"images": [{"id": 1, "width": 200, "height": 200}]},
+            "anh": {1: annotations},
+            "pose": pose or {},
+        }
+
+    def test_todo6_valid_and_occluded_wrist_not_flagged(self):
+        anns = [
+            {"id": 10, "category_id": 1, "attributes": {"seat": "S1", "belt": "fastened"}},
+            {
+                "id": 11,
+                "category_id": 4,
+                "segmentation": [[20, 20, 80, 20, 80, 80, 20, 80]],
+                "attributes": {"part": "diagonal", "seat": "S1"},
+            },
+            {
+                "id": 12,
+                "category_id": 4,
+                "segmentation": [[100, 100, 150, 100, 150, 150, 100, 150]],
+                "attributes": {"part": "lap", "seat": "S1"},
+            },
+        ]
+        pose = {
+            10: {
+                10: {"x": "10", "y": "10", "occluded": "0", "outside": "0"},
+                11: {"x": "50", "y": "50", "occluded": "1", "outside": "0"},
+            }
+        }
+        with patch.object(qc, "FLAGS", []):
+            qc.todo6_bai2_mat_na(self._base_L(anns, pose))
+            self.assertEqual(qc.FLAGS, [])
+
+    def test_todo6_detects_missing_mask_wrist_overlap_and_mask_overlap(self):
+        anns = [
+            {"id": 10, "category_id": 1, "attributes": {"seat": "S1", "belt": "fastened"}},
+            {"id": 20, "category_id": 1, "attributes": {"seat": "S2", "belt": "fastened"}},
+            {
+                "id": 11,
+                "category_id": 4,
+                "segmentation": [[20, 20, 80, 20, 80, 80, 20, 80]],
+                "attributes": {"part": "diagonal", "seat": "S1"},
+            },
+            {
+                "id": 12,
+                "category_id": 4,
+                "segmentation": [[30, 30, 90, 30, 90, 90, 30, 90]],
+                "attributes": {"part": "lap", "seat": "S1"},
+            },
+        ]
+        pose = {
+            10: {
+                10: {"x": "50", "y": "50", "occluded": "0", "outside": "0"},
+            }
+        }
+        with patch.object(qc, "FLAGS", []):
+            qc.todo6_bai2_mat_na(self._base_L(anns, pose))
+            got = {(f["doi_tuong"], f["vi_tri"], f["quy_tac"]) for f in qc.FLAGS}
+            self.assertEqual(got, {
+                ("1", "ann=20", "thieu_mat_na"),
+                ("1", "ann=11;10", "mat_na_phu_tay"),
+                ("1", "ann=11;12", "mat_na_trung"),
+            })
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -528,7 +528,73 @@ def todo6_bai2_mat_na(L):
     - hai mặt nạ trùng nhau > 30% diện tích mặt nạ nhỏ hơn.
     Gợi ý: vẽ polygon ra ảnh nhị phân bằng PIL.ImageDraw.polygon rồi so pixel (numpy).
     """
-    pass
+    import numpy as np
+    from PIL import Image, ImageDraw
+
+    ten = L["ten_lop"]
+    kich_thuoc = {im["id"]: (im["width"], im["height"]) for im in L["coco"]["images"]}
+
+    def tao_mask(ann, w, h):
+        canvas = Image.new("L", (w, h), 0)
+        draw = ImageDraw.Draw(canvas)
+        for poly in ann.get("segmentation", []):
+            if len(poly) >= 6:
+                pts = [(poly[i], poly[i + 1]) for i in range(0, len(poly), 2)]
+                draw.polygon(pts, fill=1)
+        return np.array(canvas, dtype=bool)
+
+    for img, anns in sorted(L["anh"].items()):
+        w, h = kich_thuoc[img]
+        persons = [a for a in anns if ten[a["category_id"]] == "person"]
+        belts = [a for a in anns if ten[a["category_id"]] == "seatbelt"]
+        masks = {b["id"]: tao_mask(b, w, h) for b in belts}
+
+        # 1) person belt=fastened mà ghế đó không có mặt nạ diagonal
+        ghe_co_cheo = {
+            b.get("attributes", {}).get("seat")
+            for b in belts
+            if b.get("attributes", {}).get("part") == "diagonal"
+        }
+        for p in persons:
+            at = p.get("attributes", {})
+            seat = at.get("seat")
+            if at.get("belt") == "fastened" and seat not in ghe_co_cheo:
+                flag("oms", img, f"ann={p['id']}", "thieu_mat_na", "cao", "Bài 2",
+                     f"{seat}: belt=fastened nhưng thiếu mặt nạ diagonal")
+
+        # 2) cổ tay (pose 10, 11) Visible nằm trong mặt nạ dây chéo
+        for b in belts:
+            if b.get("attributes", {}).get("part") != "diagonal":
+                continue
+            m = masks[b["id"]]
+            b_seat = b.get("attributes", {}).get("seat")
+            for p in persons:
+                if b_seat and p.get("attributes", {}).get("seat") != b_seat:
+                    continue
+                pts = L["pose"].get(p["id"], {})
+                for pt_id in (10, 11):
+                    r = pts.get(pt_id)
+                    if not r or r["occluded"] == "1" or r["outside"] == "1" or r["x"] == "":
+                        continue
+                    x, y = int(round(float(r["x"]))), int(round(float(r["y"])))
+                    if 0 <= x < w and 0 <= y < h and m[y, x]:
+                        flag("oms", img, f"ann={b['id']};{p['id']}", "mat_na_phu_tay", "cao", "Bài 2",
+                             f"mặt nạ #{b['id']} phủ cổ tay điểm {pt_id} của #{p['id']}")
+                        break
+
+        # 3) hai mặt nạ trùng nhau > 30% diện tích mặt nạ nhỏ hơn
+        for i in range(len(belts)):
+            for j in range(i + 1, len(belts)):
+                b1, b2 = belts[i], belts[j]
+                m1, m2 = masks[b1["id"]], masks[b2["id"]]
+                min_area = min(int(m1.sum()), int(m2.sum()))
+                if min_area == 0:
+                    continue
+                giao = int(np.logical_and(m1, m2).sum())
+                ty_le = giao / min_area
+                if ty_le > 0.30:
+                    flag("oms", img, f"ann={b1['id']};{b2['id']}", "mat_na_trung", "cao", "Bài 2",
+                         f"2 mặt nạ trùng {ty_le:.0%} diện tích mặt nạ nhỏ hơn")
 
 def todo7_bai4_pose(L):
     """TODO-7 (Bài 4, pose 17 điểm, L = trái ảnh = số lẻ).
