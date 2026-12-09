@@ -1,0 +1,8 @@
+
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,"Đã thực hành lựa chọn và thu thập dữ liệu phục vụ các bài lab.","Rà soát nguồn dữ liệu, giấy phép và độ phủ theo yêu cầu."
+Synthetic & domain gap,Day 17–18,3,"Đã sinh 40 ảnh AI và giữ lại 21 ảnh đạt QC thuộc 5 nhóm kịch bản.","Rà soát các lỗi ảnh AI và hạn chế domain gap."
+Pipeline & active learning,Day 19,2,"Đã thực hiện pipeline active learning đến Round 2 và theo dõi các metric đánh giá.","Rà soát lỗi model và tìm hiểu chiến lược chọn mẫu cho vòng tiếp theo."
+Road elements & SVM,Day 20,2,"Đã thực hiện QC dữ liệu road elements và ghi nhận các mẫu cần xử lý.","Rà soát các mẫu FAIL và củng cố kiến thức SVM."
+Gán nhãn DMS & OMS,Day 21–22,3,"Đã thực hành gán nhãn DMS và OMS, kiểm tra thuộc tính và pose.","Ôn lại các quy tắc nhãn mắt, hướng nhìn, dây an toàn và pose."
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Hoàn thành TODO-3, tự kiểm 10/10 ca và xác nhận 9 cờ DMS trên CAB-B01.","Rà soát cờ trùng nguyên nhân, bổ sung kiểm thử biên và kiểm tra report cuối của nhóm."

@@ -13,3 +13,7 @@ __pycache__/
 /out/
 /local/
 tu_cham_*.csv
+# Allow Mai's Day 23 self-assessment
+!/local/
+/local/*
+!/local/tu_cham_2A202603188.csv
