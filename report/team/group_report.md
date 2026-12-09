@@ -52,6 +52,7 @@ Phân bố cờ theo quy tắc:
   - 62 cờ `dao_trai_phai` (`cab_1002` frame 30–60).
   - 3 cờ `ear_vs_nhan` (`cab_1003` 154–171, `cab_1004` 92–109): đoạn `cab_1004` trùng với MAI-002 nên có khả năng là lỗi thật.
   - `trung_point_id` (`cab_1005` 200–209), `thieu_skeleton` (`cab_1006` 20–80), `occ_va_out` (`cab_1006` 220–230).
+  - `end_nho_hon_start` (`cab_1002` dòng 4) và `su_kien_qua_ngan` (`cab_1005` 141–146): chưa mở riêng, nhưng cùng chỗ với MAI-006 và MAI-003 đã xác nhận.
   - Hồ sơ: 4 cờ phiếu C045 (`nguoi_tick=nhan_vien`), 5 cờ phiếu C026 (thiếu ô `rut_lai`), `thieu_phieu` `cab_2275.mp4` (P039),
     2 ô ma trận `khau_trang|dem_ir` (7/10) và `khau_trang|ham` (8/10), 3 cờ danh tính nâng cao.
   - Các cờ hồ sơ trên cùng loại với issue đã xác nhận nên rủi ro cờ nhầm thấp. Phần DMS Bài 3 phải mở video trước khi sửa.
