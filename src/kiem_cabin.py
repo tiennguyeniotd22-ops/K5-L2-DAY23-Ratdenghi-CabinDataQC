@@ -199,7 +199,50 @@ def todo7_bai4_pose(L):
     - dưới 6 điểm Visible mà scope khác UNCERTAIN_SCOPE (khi còn mốc đầu 1–5);
     - L/R theo ảnh: x(7) < x(6) và x(13) < x(12). KHÔNG kiểm cổ tay: khoanh tay là hợp lệ.
     """
-    pass
+    ten = L["ten_lop"]
+    for img, anns in sorted(L["anh"].items()):
+        for a in anns:
+            if ten[a["category_id"]] != "person":
+                continue
+            aid, vt = a["id"], f"ann={a['id']}"
+            seat = a.get("attributes", {}).get("seat") or "?"
+            pts = L["pose"].get(aid, {})
+
+            # 1) person không có skeleton pose nào
+            if not pts:
+                flag("oms", img, vt, "thieu_pose", "cao", "Bài 4", f"person {seat} không có điểm pose nào")
+                continue
+
+            # 2) điểm vừa Occluded vừa Outside (mâu thuẫn: ngoài khung thì không thể 'bị che')
+            occ_out = sorted(p for p, r in pts.items() if r["occluded"] == "1" and r["outside"] == "1")
+            if occ_out:
+                flag("oms", img, vt, "pose_occ_out", "cao", "Bài 4",
+                     f"{seat}: điểm {occ_out} vừa occluded=1 vừa outside=1")
+
+            # 3) ít điểm Visible mà không ghi UNCERTAIN_SCOPE (chỉ khi còn thấy mốc đầu 1–5)
+            def thay(r):
+                return r["occluded"] == "0" and r["outside"] == "0" and r["x"] != ""
+            n_vis = sum(1 for r in pts.values() if thay(r))
+            con_dau = any(p in pts and thay(pts[p]) for p in MOC_DAU)
+            co_scope = any((r.get("scope") or "").strip() == "UNCERTAIN_SCOPE" for r in pts.values())
+            if n_vis < NGUONG_POSE_VISIBLE and con_dau and not co_scope:
+                flag("oms", img, vt, "pose_thieu_scope", "tb", "Bài 4",
+                     f"{seat}: chỉ {n_vis}/17 điểm Visible mà không ghi UNCERTAIN_SCOPE")
+
+            # 4) đảo trái/phải theo ảnh: chỉ vai (6/7) và hông (12/13); không kiểm cổ tay
+            def x_cua(p):
+                r = pts.get(p)
+                if r is None or r["outside"] == "1" or r["x"] == "":
+                    return None
+                return float(r["x"])
+            dao = []
+            for R, Lp in ((6, 7), (12, 13)):
+                xr, xl = x_cua(R), x_cua(Lp)
+                if xr is not None and xl is not None and xl >= xr:
+                    dao.append(f"x({Lp})={xl:.0f} >= x({R})={xr:.0f}")
+            if dao:
+                flag("oms", img, vt, "pose_dao_lr", "cao", "Bài 4",
+                     f"{seat}: L/R đảo theo ảnh — " + "; ".join(dao))
 
 # =====================================================================
 # TUỲ CHỌN (+)
