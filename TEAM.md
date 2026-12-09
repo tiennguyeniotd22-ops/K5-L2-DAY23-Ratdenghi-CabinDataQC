@@ -1,8 +1,8 @@
 # Nhóm Day 23 · Cabin Data QC
 
 - Tên nhóm: **Ratdenghi**
-- Level/lớp: **K5 - L3**
-- URL fork public: https://github.com/tiennguyeniotd22-ops/K5-L3-DAY23-Ratdenghi-CabinDataQC
+- Level/lớp: **K5 - L2**
+- URL fork public: https://github.com/tiennguyeniotd22-ops/K5-L2-DAY23-Ratdenghi-CabinDataQC
 
 | MSSV | Họ và tên | Phần việc | Người kiểm chéo |
 | --- | --- | --- | --- |
