@@ -71,7 +71,7 @@ Phân bố cờ theo quy tắc:
 
 ## 4. Quyết định lô: Release / Hold / Rework
 
-- **Quyết định: Hold.** Không giao khách bản hiện tại. Trả **Rework** có chọn lọc cho các nhãn đã xác nhận, xử lý hồ sơ,
+- **Quyết định: Hold** (cả nhóm 5/5 thành viên thống nhất ngày 09/12/2026). Không giao khách bản hiện tại. Trả **Rework** có chọn lọc cho các nhãn đã xác nhận, xử lý hồ sơ,
   chạy lại script rồi mới xét Release.
 - **Lý do (dẫn mã issue):**
   1. **Đồng ý và quyền riêng tư (chặn cứng, không thể Release):**
